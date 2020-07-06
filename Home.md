@@ -4,4 +4,4 @@ You can find here guides and information about JUDI and its featured capabilitie
 
 - [Installation](https://github.com/slimgroup/JUDI.jl/wiki/Installation)
 - [Compiler](https://github.com/slimgroup/SegyIO.jl/wiki/Configuration-and-compiler)
-- [Features](https://github.com/slimgroup/SegyIO.jl/wiki/supported-features)
+- [Features](https://github.com/slimgroup/JUDI.jl/wiki/Supported-features)
