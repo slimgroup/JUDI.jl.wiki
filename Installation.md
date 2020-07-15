@@ -14,14 +14,14 @@ export PYTHON=$(which python) # or $(which python3)
 
 # Installing JUDI
 
-For reading and writing seismic SEG-Y data, JUDI uses the [SegyIO](https://github.com/slimgroup/SegyIO.jl) package and matrix-free linear operators are based the [Julia Operator LIbrary](https://github.com/slimgroup/JOLI.jl/tree/master/src) (JOLI). These packages are all contained in the `slimgroup` Julia package registry [SLIMregistryJL](https://github.com/slimgroup/SLIMregistryJL.git) that contains [JUDI] as well. To add the registry run:
+For reading and writing seismic SEG-Y data, JUDI uses the [SegyIO](https://github.com/slimgroup/SegyIO.jl) package and matrix-free linear operators are based the [Julia Operator LIbrary](https://github.com/slimgroup/JOLI.jl/tree/master/src) (JOLI). These packages are all contained in the `slimgroup` Julia package registry [SLIMregistryJL](https://github.com/slimgroup/SLIMregistryJL.git) that contains [JUDI](https://github.com/slimgroup/JUDI.jl/tree/master/src) as well. To add the registry run:
 
 ```julia
 julia -e 'using Pkg; Pkg.update()'
 julia -e 'using Pkg; Pkg.Registry.add(RegistrySpec(url="https://github.com/slimgroup/SLIMregistryJL.git"))'
 ```
 
-The `Pkg.update()` is *mandatory* on a new Julia setup to force the package manager to link the Julia General registry, you will most likely have errors in the following step without it as the generic packages will not be found.
+The `Pkg.update()` is **mandatory** on a new Julia setup to force the package manager to link the Julia General registry, you will most likely have errors in the following step without it as the generic packages will not be found.
 
 With Devito installed and the extra packages registered, you can simply install JUDI via:
 
