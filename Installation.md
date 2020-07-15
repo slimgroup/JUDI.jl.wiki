@@ -29,9 +29,10 @@ With Devito installed and the extra packages registered, you can simply install 
 julia -e 'using Pkg; Pkg.develop("JUDI")'
 ```
 
-And you will have JUDI and all its dependencies installed. Remember that, due to Julia package management, all dependencies are only available within the JUDI environment (`julia --project`) and not globally as an individual package. You will need to install every package that you want to use individually separately. You can install all dependencies at once globally running the utility script:
+And you will have JUDI and all its dependencies installed. Remember that, due to Julia package management, all dependencies are only available within the JUDI environment (`julia --project`) and not globally as an individual package. You will need to install every package that you want to use individually separately. You can install all dependencies at once globally running the utility script in the JUDI directory:
 
 ```julia
+cd ~/.julia/dev/JUDI
 julia deps/install_global.jl
 ```
 
