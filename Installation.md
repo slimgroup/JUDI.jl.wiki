@@ -48,5 +48,5 @@ You can run the standard JUDI (julia objects only, no Devito):
 or the isotropic acoustic operators' tests (with Devito):
 
 ```julia
- GROUP="ISO_OP" julia test/runtests.jl  # or GROUP="JUDI" julia --project test/runtests.jl
+ GROUP="ISO_OP" julia test/runtests.jl  # or GROUP="ISO_OP" julia --project test/runtests.jl
 ```
