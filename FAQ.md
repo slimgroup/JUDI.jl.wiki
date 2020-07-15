@@ -1,8 +1,8 @@
-You can find here answers to frequently asked questions and issues.
+# Frequently Asked Questions
 
+- [UUID not found at installation](uuid-not-found-at-installation)
 
-
-# UUID not found at installation
+## UUID not found at installation
 
 If you run into an error looking like
 
