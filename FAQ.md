@@ -1,7 +1,7 @@
 # Frequently Asked Questions
 
-- [UUID not found at installation](#uuid-not-found-at-installation)
 - [Python error](#python-error)
+- [UUID not found at installation](#uuid-not-found-at-installation)
 
 ## Python error
 
