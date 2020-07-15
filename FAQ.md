@@ -2,6 +2,28 @@
 
 - [UUID not found at installation](#uuid-not-found-at-installation)
 
+
+## Python error
+
+If you get an error like 
+```
+ERROR: LoadError: PyError (PyImport_ImportModule
+```
+
+It is likely that Julia does not use the correct Python and the error message contains "PyCall is currently configured to use the Julia-specific Python distribution". To reconfigure Julia to use the system Python 3, run:
+
+```
+export PYTHON=$(which python3)
+julia -e 'using Pkg; Pkg.build("PyCall")'
+```
+
+Or if your system Python 3 is just `python`
+
+```
+export PYTHON=$(which python)
+julia -e 'using Pkg; Pkg.build("PyCall")'
+```
+
 ## UUID not found at installation
 
 If you run into an error looking like
