@@ -1,6 +1,6 @@
 # Frequently Asked Questions
 
-- [UUID not found at installation](uuid-not-found-at-installation)
+- [UUID not found at installation](#uuid-not-found-at-installation)
 
 ## UUID not found at installation
 
