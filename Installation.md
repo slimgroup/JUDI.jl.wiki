@@ -1,39 +1,47 @@
-# Installing Devito
+# Standard installation
 
-First, install Devito using `pip`, or see the [Devito's GitHub page](https://github.com/devitocodes/devito) for installation with Conda and further information. The current release of JUDI requires Python 3 and the current Devito version. Run all of the following commands from the (bash) terminal command line (not in the Julia REPL). First, check that you are indeed using python 3. On some systems, it may be called `python3` instead of `python` (and `pip3` instead of `pip`).
+`JUDI` is registered in Julia's General registry and can be installed with the standard command (`]`):
 
 ```julia
-pip install --user devito matplotlib # or `pip3 install --user devito matplotlib`
+pkg> add JUDI
 ```
 
-Once Devito is installed, define the `PYTHON` environment variable so that Julia knows where to find the python packages such as Devito and its dependencies.
+or from the command line
+
+```bash
+julia -e 'using Pkg;Pkg.add("JUDI")'
+```
+
+And you can replace `add` by `dev/develop` if you wish to use JUDI in development mode. By default, `JUDI` will install Devito using julia's PyCall by itself. However, the compiler you wish to use (gcc/icc/nvc/....) based on the Dvito configuration are up to the user to install. You can find a list of the possible configurations [HERE](https://github.com/devitocodes/devito/wiki/FAQ#what-environment-variables-control-how-devito-works).
+
+# Custom Devito installation
+
+Some users may decide to have their own Devito (and in general python) setup to allow more control. In this case, you will need to point julia to your PYTHON installation and re-build the necessary packages. 
+
+Once Devito is installed (you can follow the installation instructions [HERE](https://www.devitoproject.org/devito/download.html) and we recommend a standard pip installation for julai compatibility), define the `PYTHON` environment variable so that Julia knows where to find the python packages such as Devito and its dependencies.
 
 ```
 export PYTHON=$(which python) # or $(which python3) 
 ```
 
-# Installing JUDI
-
-For reading and writing seismic SEG-Y data, JUDI uses the [SegyIO](https://github.com/slimgroup/SegyIO.jl) package and matrix-free linear operators are based the [Julia Operator LIbrary](https://github.com/slimgroup/JOLI.jl/tree/master/src) (JOLI). These packages are all contained in the `slimgroup` Julia package registry [SLIMregistryJL](https://github.com/slimgroup/SLIMregistryJL.git) that contains [JUDI](https://github.com/slimgroup/JUDI.jl/tree/master/src) as well. To add the registry run:
+Once this is set, you can rebuild `PyCall` to point to your python:
 
 ```julia
-julia -e 'using Pkg; Pkg.add("Pkg")'
-julia -e 'using Pkg; Pkg.Registry.add(RegistrySpec(url="https://github.com/slimgroup/SLIMregistryJL.git"))'
+pkg> build PyCall
 ```
 
-The `Pkg.add("Pkg")` is **mandatory** on a new Julia setup to force the package manager to trigger the Julia General registry, you will most likely have errors in the following step without it as the generic packages will not be found.
+or from the command line
 
-With Devito installed and the extra packages registered, you can simply install JUDI via:
-
-```julia
-julia -e 'using Pkg; Pkg.develop("JUDI")'
+```bash
+julia -e 'using Pkg;Pkg.build("PyCall")
 ```
 
-And you will have JUDI and all its dependencies installed. Remember that, due to Julia package management, all dependencies are only available within the JUDI environment (`julia --project`) and not globally as an individual package. You will need to install every package that you want to use individually separately. You can install all dependencies at once globally running the utility script in the JUDI directory:
+# Dependencies
 
-```julia
-cd ~/.julia/dev/JUDI
-julia deps/install_global.jl
+Some of the examples use additional packages for setup and IO. You can either install these package by hand when missing, or you can run the following julia script to install examples related packages:
+
+```bash 
+julia PATH/TO/JUDI/deps/install_global.jl
 ```
 
 # Test installation
